@@ -1,0 +1,199 @@
+! ============================================================
+! MULTI-ROUTER PACKET TRACER LAB
+! Addressing inferred from the supplied topology screenshot.
+! IMPORTANT:
+! 1) Replace every <WAN_INTERFACE_...> with the real interface.
+! 2) Verify the endpoint IP assignments against the .pkt topology.
+! 3) Apply clock rate only on the DCE serial side.
+! 4) Static routes below are a proposed routing plan.
+! ============================================================
+
+! ---------------- R1 ----------------
+enable
+configure terminal
+hostname R1
+no ip domain-lookup
+interface GigabitEthernet0/0
+ description LAN - 172.16.0.0/22
+ ip address 172.16.0.1 255.255.252.0
+ no shutdown
+exit
+interface <WAN_INTERFACE_TO_R2>
+ description WAN to R2 - 172.16.8.128/30
+ ip address 172.16.8.129 255.255.255.252
+ no shutdown
+exit
+ip route 0.0.0.0 0.0.0.0 172.16.8.130
+end
+write memory
+
+! ---------------- R2 (CORE) ----------------
+enable
+configure terminal
+hostname R2
+no ip domain-lookup
+interface <WAN_INTERFACE_TO_R1>
+ description WAN to R1 - 172.16.8.128/30
+ ip address 172.16.8.130 255.255.255.252
+ no shutdown
+exit
+interface <WAN_INTERFACE_TO_R3>
+ description WAN to R3 - 172.16.8.132/30
+ ip address 172.16.8.133 255.255.255.252
+ no shutdown
+exit
+interface <WAN_INTERFACE_TO_R5>
+ description WAN to R5 - 172.16.8.140/30
+ ip address 172.16.8.141 255.255.255.252
+ no shutdown
+exit
+interface <WAN_INTERFACE_TO_R6>
+ description WAN to R6 - 172.16.8.144/30
+ ip address 172.16.8.145 255.255.255.252
+ no shutdown
+exit
+ip route 172.16.0.0 255.255.252.0 172.16.8.129
+ip route 172.16.4.0 255.255.254.0 172.16.8.142
+ip route 172.16.6.0 255.255.255.0 172.16.8.146
+ip route 172.16.7.0 255.255.255.0 172.16.8.134
+ip route 172.16.8.0 255.255.255.128 172.16.8.134
+ip route 172.16.9.0 255.255.255.0 172.16.8.134
+end
+write memory
+
+! ---------------- R3 (DISTRIBUTION) ----------------
+enable
+configure terminal
+hostname R3
+no ip domain-lookup
+interface <WAN_INTERFACE_TO_R2>
+ description WAN to R2 - 172.16.8.132/30
+ ip address 172.16.8.134 255.255.255.252
+ no shutdown
+exit
+interface <WAN_INTERFACE_TO_R4>
+ description WAN to R4 - 172.16.8.136/30
+ ip address 172.16.8.137 255.255.255.252
+ no shutdown
+exit
+interface <WAN_INTERFACE_TO_R7>
+ description WAN to R7 - 172.16.8.148/30
+ ip address 172.16.8.149 255.255.255.252
+ no shutdown
+exit
+interface <WAN_INTERFACE_TO_R8>
+ description WAN to R8 - 172.16.8.152/30
+ ip address 172.16.8.153 255.255.255.252
+ no shutdown
+exit
+ip route 172.16.0.0 255.255.252.0 172.16.8.133
+ip route 172.16.4.0 255.255.254.0 172.16.8.133
+ip route 172.16.6.0 255.255.255.0 172.16.8.133
+ip route 172.16.7.0 255.255.255.0 172.16.8.138
+ip route 172.16.8.0 255.255.255.128 172.16.8.150
+ip route 172.16.9.0 255.255.255.0 172.16.8.154
+end
+write memory
+
+! ---------------- R4 ----------------
+enable
+configure terminal
+hostname R4
+no ip domain-lookup
+interface GigabitEthernet0/0
+ description LAN - 172.16.7.0/24
+ ip address 172.16.7.1 255.255.255.0
+ no shutdown
+exit
+interface <WAN_INTERFACE_TO_R3>
+ description WAN to R3 - 172.16.8.136/30
+ ip address 172.16.8.138 255.255.255.252
+ no shutdown
+exit
+ip route 0.0.0.0 0.0.0.0 172.16.8.137
+end
+write memory
+
+! ---------------- R5 ----------------
+enable
+configure terminal
+hostname R5
+no ip domain-lookup
+interface GigabitEthernet0/0
+ description LAN - 172.16.4.0/23
+ ip address 172.16.4.1 255.255.254.0
+ no shutdown
+exit
+interface <WAN_INTERFACE_TO_R2>
+ description WAN to R2 - 172.16.8.140/30
+ ip address 172.16.8.142 255.255.255.252
+ no shutdown
+exit
+ip route 0.0.0.0 0.0.0.0 172.16.8.141
+end
+write memory
+
+! ---------------- R6 ----------------
+enable
+configure terminal
+hostname R6
+no ip domain-lookup
+interface GigabitEthernet0/0
+ description LAN - 172.16.6.0/24
+ ip address 172.16.6.1 255.255.255.0
+ no shutdown
+exit
+interface <WAN_INTERFACE_TO_R2>
+ description WAN to R2 - 172.16.8.144/30
+ ip address 172.16.8.146 255.255.255.252
+ no shutdown
+exit
+ip route 0.0.0.0 0.0.0.0 172.16.8.145
+end
+write memory
+
+! ---------------- R7 ----------------
+enable
+configure terminal
+hostname R7
+no ip domain-lookup
+interface GigabitEthernet0/0
+ description LAN - 172.16.8.0/25
+ ip address 172.16.8.1 255.255.255.128
+ no shutdown
+exit
+interface <WAN_INTERFACE_TO_R3>
+ description WAN to R3 - 172.16.8.148/30
+ ip address 172.16.8.150 255.255.255.252
+ no shutdown
+exit
+ip route 0.0.0.0 0.0.0.0 172.16.8.149
+end
+write memory
+
+! ---------------- R8 ----------------
+enable
+configure terminal
+hostname R8
+no ip domain-lookup
+interface GigabitEthernet0/0
+ description LAN - 172.16.9.0/24
+ ip address 172.16.9.1 255.255.255.0
+ no shutdown
+exit
+interface <WAN_INTERFACE_TO_R3>
+ description WAN to R3 - 172.16.8.152/30
+ ip address 172.16.8.154 255.255.255.252
+ no shutdown
+exit
+ip route 0.0.0.0 0.0.0.0 172.16.8.153
+end
+write memory
+
+! ============================================================
+! CHECKS ON EACH ROUTER
+! show ip interface brief
+! show ip route
+! show running-config
+! ping <directly-connected-neighbor>
+! ============================================================
